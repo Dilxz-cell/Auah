@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>I Love You Heart</title>
+
+<style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+    }
+
+    body{
+        background:#000;
+        overflow:hidden;
+        height:100vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        font-family:Arial, sans-serif;
+    }
+
+    .container{
+        position:relative;
+        width:500px;
+        height:500px;
+    }
+
+    .love{
+        position:absolute;
+        color:#ff8fb1;
+        font-size:18px;
+        animation:float 5s linear infinite;
+        text-shadow:0 0 10px #ff5f9e;
+        user-select:none;
+    }
+
+    @keyframes float{
+        0%{
+            transform:translateY(0px);
+            opacity:1;
+        }
+        100%{
+            transform:translateY(-20px);
+            opacity:0.7;
+        }
+    }
+</style>
+</head>
+<body>
+
+<div class="container" id="heart"></div>
+
+<script>
+const heart = document.getElementById("heart");
+
+function createText(x, y){
+    const text = document.createElement("div");
+    text.className = "love";
+    text.innerText = "I love you";
+
+    text.style.left = x + "px";
+    text.style.top = y + "px";
+
+    text.style.animationDuration =
+        (Math.random() * 3 + 2) + "s";
+
+    heart.appendChild(text);
+}
+
+// Membentuk hati
+for(let t = 0; t < Math.PI * 2; t += 0.18){
+
+    const x = 16 * Math.pow(Math.sin(t), 3);
+    const y =
+        13 * Math.cos(t)
+        - 5 * Math.cos(2 * t)
+        - 2 * Math.cos(3 * t)
+        - Math.cos(4 * t);
+
+    const finalX = x * 15 + 220;
+    const finalY = -y * 15 + 220;
+
+    createText(finalX, finalY);
+}
+</script>
+
+</body>
+</html>
